@@ -69,9 +69,10 @@ while True:
     #for x,y,p in sinWave:
     #    wave_field[x][y]= np.sin(2*pi*frame/p)      #sin 파 찍는 부분.
 
-    #wave_field_next[1:-1, 1:-1]= 2*wave_field[1:-1, 1:-1]-wave_field_past[1:-1, 1:-1] + \
-    #    arr[1:-1, 1:-1] * (wave_field[1:-1, 2:]+wave_field[1:-1, :-2]+wave_field[2:, 1:-1]+wave_field[:-2, 1:-1]-4*wave_field[1:-1, 1:-1]) # numpy의 행렬로 계산 최적화해둠. 안하면 많이 느림;;
-    
+    wave_field_next[1:-1, 1:-1]= 2*wave_field[1:-1, 1:-1]-wave_field_past[1:-1, 1:-1] + \
+        arr[1:-1, 1:-1] * (wave_field[1:-1, 2:]+wave_field[1:-1, :-2]+wave_field[2:, 1:-1]+wave_field[:-2, 1:-1]-4*wave_field[1:-1, 1:-1]) # numpy의 행렬로 계산 최적화해둠. 안하면 많이 느림;;
+
+    '''
     for i in range(1, len(wave_field) - 1):
         for j in range(1, len(wave_field[0]) - 1):
             wave_field_next[i, j] = (
@@ -85,7 +86,8 @@ while True:
                     - 4 * wave_field[i, j]
                 )
             )
-
+    '''
+    
     wave_field_next[1:-1, 1:-1] *= friction # 감쇠
 
     #이 부분 너무 비효율 적이야... 아쉬워라
